@@ -1,12 +1,45 @@
 services:
   - type: web
-      name: n8n
-          env: docker
-              plan: free
-                  region: oregon
-                      dockerfilePath: Dockerfile
-                          envVars:
-                                - key: N8N_NODE_ENV
-                                        value: production
-                                              - key: N8N_ENCRYPTION_KEY
-                                                      generateValue: true
+    name: n8n
+    env: docker
+    plan: starter
+    region: oregon
+    image: n8nio/n8n:latest
+    healthCheckPath: /healthz
+    envVars:
+      - key: N8N_PORT
+        value: 5678
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_DATABASE
+        value: postgres
+      - key: DB_POSTGRESDB_HOST
+        value: db.stksjrgvptiodgkbvpiz.supabase.co
+      - key: DB_POSTGRESDB_PORT
+        value: "5432"
+      - key: DB_POSTGRESDB_USER
+        value: postgres
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false
+      - key: DB_POSTGRESDB_SCHEMA
+        value: public
+      - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: GENERIC_TIMEZONE
+        value: America/Argentina/Buenos_Aires
+      - key: TZ
+        value: America/Argentina/Buenos_Aires
+      - key: N8N_HOST
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_EDITOR_BASE_URL
+        sync: false
+      - key: N8N_PROXY_HOPS
+        value: "1"      
+      - key: GENERIC_TIMEZONE
+        value: America/Argentina/Buenos_Aires      
