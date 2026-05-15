@@ -30,6 +30,8 @@ services:
       - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
         value: "false"
       - key: GENERIC_TIMEZONE
+
+      - key: GENERIC_TIMEZONE
         value: America/Argentina/Buenos_Aires
       - key: TZ
         value: America/Argentina/Buenos_Aires
@@ -41,5 +43,3 @@ services:
         sync: false
       - key: N8N_PROXY_HOPS
         value: "1"      
-      - key: GENERIC_TIMEZONE
-        value: America/Argentina/Buenos_Aires      
