@@ -1,0 +1,12 @@
+services:
+  - type: web
+      name: n8n
+          env: docker
+              plan: free
+                  region: oregon
+                      dockerfilePath: Dockerfile
+                          envVars:
+                                - key: N8N_NODE_ENV
+                                        value: production
+                                              - key: N8N_ENCRYPTION_KEY
+                                                      generateValue: true
